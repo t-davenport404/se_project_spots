@@ -4,11 +4,50 @@
   border-bottom: 1px rgba(33, 33, 33, 0.4) solid;
 }
 
+.profile__avatar-container {
+  position: relative;
+  justify-content: center;
+}
+
+.profile__pencil-icon {
+  margin: 0 8px 12px 0;
+}
+
+.profile__avatar-btn {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  visibility: hidden;
+  cursor: pointer;
+  background-color: transparent;
+  height: 190px;
+  width: 190px;
+  border: none;
+}
+
+.profile__avatar-container:hover .profile__avatar-btn {
+  visibility: visible;
+}
+
 .profile__avatar {
   height: 190px;
   width: 190px;
-  margin-right: 20px;
   border-radius: 8px;
+  margin-right: 20px;
+}
+
+.profile__avatar-btn::after {
+  color: #ffffff;
+  max-width: 88px;
+  max-height: 16px;
+  content: "Edit Avatar";
+  margin-bottom: 12px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .profile__column {
@@ -125,6 +164,15 @@
     max-width: 288px;
     align-items: center;
     text-align: center;
+  }
+
+  .profile__avatar-btn {
+    visibility: visible;
+  }
+
+  /* TODO set content of ::after element to ""*/
+  .profile__avatar-btn::after {
+    content: "";
   }
   .profile__avatar {
     margin: 0 0 12px;

@@ -1,4 +1,4 @@
-# Project 3: Spots
+# Project Final: Spots
 
 ## Description
 
@@ -10,6 +10,8 @@ Spots is a new innovative way to share art, images and find inspiration. Each us
 - CSS
 - Responsive Design
 - JavaScript
+- API
+- NPM
 
 ## Deployment
 
@@ -23,6 +25,8 @@ This webpage is deployed to Github pages.
 - More customizible environments. User can change background image, possible area for AI image generation integration.
 - Possible 3D customizible environments where images are placed in a gallery style. Adapt view and navigation for AR/VR.
 - User to user messaging.
+- Upload pictures from local file storage
+- User facing Customizable UI or themes. Ex: User choosing background color or image, button colors.
 
 ## Project Pitch Videos
 
@@ -31,3 +35,4 @@ and some challenges I faced while building it:
 
 - [Spots Video](https://drive.google.com/file/d/1nchhfoHP_1nGxc4yZUODyXT97EBaz9kL/view?usp=drive_link)
 - [Second Spots Video](https://www.loom.com/share/3875b99589d147d79c9988c29f5533f7)
+- [Final Spots Video](https://drive.google.com/file/d/1rF4vfQ4UnIT7SYOkfkYtdioBtqovX_k0/view?usp=sharing)
