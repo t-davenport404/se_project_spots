@@ -1,22 +1,12 @@
-export function setSubmitButtonText(
-  btn,
-  isLoading,
-  defaultText = "Save",
-  loadingText = "Saving...",
-) {
+export function setSubmitButtonText(submitBtn, isLoading) {
   if (isLoading) {
-    btn.textContent = "Saving...";
+    submitBtn.textContent = "Saving...";
   } else {
-    btn.textContent = "Save";
+    submitBtn.textContent = "Save";
   }
 }
 
-export function setDeleteButtonText(
-  delBtn,
-  isLoading,
-  defaultDelText = "Delete",
-  loadingDelText = "Deleting...",
-) {
+export function setDeleteButtonText(delBtn, isLoading) {
   if (isLoading) {
     delBtn.textContent = "Deleting...";
   } else {

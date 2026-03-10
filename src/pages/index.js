@@ -17,20 +17,20 @@ const api = new Api({
   },
 });
 
-api.getAppInfo().then(([cards, user]) => {
-  console.log(cards);
+api
+  .getAppInfo()
+  .then(([cards, user]) => {
+    cards.forEach((item) => {
+      const cardElement = getCardElement(item);
+      cardList.append(cardElement);
+    });
 
-  cards.forEach((item) => {
-    const cardElement = getCardElement(item);
-    cardList.append(cardElement);
-  });
-  console.log(user);
-
-  profileAvatar.src = user.avatar;
-  profileAvatar.alt = user.name;
-  profileNameEl.textContent = user.name;
-  profileDescriptionEl.textContent = user.about;
-});
+    profileAvatar.src = user.avatar;
+    profileAvatar.alt = user.name;
+    profileNameEl.textContent = user.name;
+    profileDescriptionEl.textContent = user.about;
+  })
+  .catch(console.error);
 
 //Edit profile elements
 const editProfileBtn = document.querySelector(".profile__edit-btn");
@@ -43,6 +43,8 @@ const editProfileNameInput = editProfileModal.querySelector(
 const editProfileDescriptionInput = editProfileModal.querySelector(
   "#profile-description-input",
 );
+const editProfileSubmitBtn =
+  editProfileModal.querySelector(".modal__submit-btn");
 
 //Avatar form elements
 const editAvatarBtn = document.querySelector(".profile__avatar-btn");
@@ -74,7 +76,7 @@ const previewModalCloseBtn = previewModal.querySelector(
 const previewImageEl = previewModal.querySelector(".modal__image");
 const previewCaptionEl = previewModal.querySelector(".modal__caption");
 
-//Profile avater elements
+//Profile avatar elements
 const profileAvatar = document.querySelector(".profile__avatar");
 const profileNameEl = document.querySelector(".profile__name");
 const profileDescriptionEl = document.querySelector(".profile__description");
@@ -84,6 +86,7 @@ const deleteModal = document.querySelector("#delete-modal");
 const deleteForm = deleteModal.querySelector(".modal__form");
 const deleteModalCloseBtn = deleteModal.querySelector(".modal__close-btn");
 const cancelDeleteModalBtn = deleteModal.querySelector(".modal__btn");
+const deleteSubmitBtn = deleteModal.querySelector(".modal__submit-btn");
 
 //Card elements
 const cardTemplate = document.querySelector("#card-template");
@@ -117,6 +120,9 @@ function getCardElement(data) {
   cardImageEl.src = data.link;
   cardImageEl.alt = data.name;
   cardTitleEl.textContent = data.name;
+  if (data.isLiked) {
+    cardLikeBtnEl.classList.add("card__like-btn_active");
+  }
 
   cardLikeBtnEl.addEventListener("click", (evt) => {
     handleLike(evt, data._id);
@@ -206,6 +212,10 @@ cancelDeleteModalBtn.addEventListener("click", function () {
 
 function handleAvatarImgSubmit(evt) {
   evt.preventDefault();
+
+  const submitBtn = evt.submitter;
+  setSubmitButtonText(submitBtn, true);
+
   api
     .editAvatarInfo({ avatar: editAvatarImageInput.value })
     .then((data) => {
@@ -213,17 +223,20 @@ function handleAvatarImgSubmit(evt) {
       profileAvatar.src = data.avatar;
       profileAvatar.alt = data.name;
 
-      editAvatarForm.reset();
+      evt.target.reset();
+      disableButton(editAvatarSubmitBtn, settings);
       closeModal(editAvatarModal);
     })
-    .catch(console.error);
+    .catch(console.error)
+    .finally(() => {
+      setSubmitButtonText(submitBtn, false);
+    });
 }
 
 function handleEditProfileSubmit(evt) {
   evt.preventDefault();
 
   const submitBtn = evt.submitter;
-  // submitBtn.textContent = "Saving...l";
   setSubmitButtonText(submitBtn, true);
 
   api
@@ -234,6 +247,8 @@ function handleEditProfileSubmit(evt) {
     .then((data) => {
       profileNameEl.textContent = data.name;
       profileDescriptionEl.textContent = data.about;
+
+      disableButton(editProfileSubmitBtn, settings);
       closeModal(editProfileModal);
     })
     .catch(console.error)
@@ -244,6 +259,9 @@ function handleEditProfileSubmit(evt) {
 
 function handleNewPostSubmit(evt) {
   evt.preventDefault();
+
+  const submitBtn = evt.submitter;
+  setSubmitButtonText(submitBtn, true);
 
   api
     .addCard({
@@ -258,7 +276,10 @@ function handleNewPostSubmit(evt) {
       disableButton(newPostSubmitBtn, settings);
       closeModal(newPostModal);
     })
-    .catch(console.error);
+    .catch(console.error)
+    .finally(() => {
+      setSubmitButtonText(submitBtn, false);
+    });
 }
 
 function handleDeleteSubmit(evt) {
@@ -271,6 +292,8 @@ function handleDeleteSubmit(evt) {
     .deleteCard(selectedCardId)
     .then(() => {
       selectedCard.remove();
+      evt.target.reset();
+
       closeModal(deleteModal);
     })
     .catch(console.error)
